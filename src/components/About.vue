@@ -31,7 +31,7 @@
           <v-list  max-width="480px">
             <v-list-item right>
               <div>
-              Go to <b><a class="black--text" href="https://takeout.google.com">takeout.google.com</a></b>
+              Go to <b><a class="text--primary" href="https://takeout.google.com">takeout.google.com</a></b>
               </div>
             </v-list-item>
             <v-list-item right>
@@ -114,6 +114,7 @@
           :items="years"
           label="For Year"
         ></v-select>
+        <insights :plays="songs" :year="currentYear" />
         <songs :songs="currentYearSongs"/>
       </v-col>
     </v-row>
@@ -123,10 +124,12 @@
 <script>
 import _ from 'lodash';
 import Songs from './Songs';
+import Insights from './Insights';
   export default {
     name: 'HelloWorld',
     components: {
-        Songs
+        Songs,
+        Insights
     }, 
     data: () => ({
         songs: [], 
