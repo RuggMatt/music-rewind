@@ -9,7 +9,7 @@ Keeps data local and processes everything on client side. Your history is not up
 ### To fix:
 
 - [x] Click on a song to listen to it
-- [ ] Add a chart to show listening habits over time
+- [x] Add a chart to show listening habits over time
 - [x] Fix UI Hanging on large history upload (JS workers?). 
 
 --- 
