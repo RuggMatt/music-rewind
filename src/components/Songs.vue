@@ -27,9 +27,9 @@
             </v-col>
         </v-row>
         <template v-for="song in range">
-            <song v-bind="song" :key="song.titleUrl"/>
+            <song v-bind="song" :key="song.titleUrl" @artist="$emit('artist', $event)"/>
         </template>
-        <v-pagination v-model="page" :length="Math.floor(songs.length/10)"/>
+        <v-pagination v-if="pages > 1" v-model="page" :length="pages"/>
     </div>
 </template>
 <script>
@@ -44,10 +44,19 @@ export default {
     data: () => ({
         page: 1
     }), 
+    watch: {
+        songs() {
+            this.page = 1;
+        }
+    },
     computed: {
         range() {
-            return this.songs.slice(this.page *10, this.page *10 + 10);
-        }, 
+            const start = (this.page - 1) * 10;
+            return this.songs.slice(start, start + 10);
+        },
+        pages() {
+            return Math.ceil(this.songs.length / 10);
+        },
         totalSongs() {
             return this.songs.length;
         },

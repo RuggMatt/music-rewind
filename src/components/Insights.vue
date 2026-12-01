@@ -26,15 +26,16 @@
       </v-col>
     </v-row>
 
-    <v-card outlined class="mt-4 mb-4 viz-card" v-if="topArtists.length">
+    <v-card outlined class="mt-4 mb-4 viz-card" v-if="!artist && topArtists.length">
       <v-card-title class="text-subtitle-1 font-weight-bold">Top artists by plays</v-card-title>
       <v-card-text>
         <div class="viz artists">
-          <div v-for="a in topArtists" :key="a.name" class="artist-row" :title="`${a.name}: ${a.plays} plays`">
+          <button v-for="a in topArtists" :key="a.name" type="button" class="artist-row"
+            :title="`${a.name}: ${a.plays} plays. Click to filter by this artist`" @click="$emit('artist', a.name)">
             <span class="artist-name">{{ a.name }}</span>
             <span class="artist-track"><span class="artist-bar" :style="{ width: (a.plays / topArtists[0].plays * 100) + '%' }" /></span>
             <span class="artist-value">{{ a.plays.toLocaleString() }}</span>
-          </div>
+          </button>
         </div>
       </v-card-text>
     </v-card>
@@ -44,6 +45,7 @@
 <script>
 import BarChart from './BarChart';
 import YearCalendar from './YearCalendar';
+import { artistOf } from '../utils/artist';
 
 const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
 const MONTHS_LONG = ['January', 'February', 'March', 'April', 'May', 'June', 'July',
@@ -61,6 +63,7 @@ export default {
     // raw history entries (all years)
     plays: { type: Array, required: true },
     year: { type: [String, Number], required: true },
+    artist: { type: String, default: null },
     minutesPerPlay: { type: Number, default: 3 },
   },
   computed: {
@@ -104,9 +107,8 @@ export default {
     topArtists() {
       const counts = {};
       for (const { entry } of this.yearPlays) {
-        const sub = entry.subtitles && entry.subtitles[0];
-        if (!sub || !sub.name) continue;
-        const name = sub.name.replace(/ - Topic$/, '');
+        const name = artistOf(entry);
+        if (!name) continue;
         counts[name] = (counts[name] || 0) + 1;
       }
       return Object.keys(counts)
@@ -120,12 +122,23 @@ export default {
 
 <style scoped>
 .artist-row {
+  width: 100%;
+  text-align: left;
+  border-radius: 4px;
+  cursor: pointer;
   display: grid;
   grid-template-columns: minmax(80px, 180px) 1fr 48px;
   align-items: center;
   gap: 12px;
   padding: 3px 0;
   font-size: 13px;
+}
+.artist-row:hover .artist-name,
+.artist-row:focus-visible .artist-name {
+  text-decoration: underline;
+}
+.artist-row:hover .artist-bar {
+  opacity: 0.8;
 }
 .artist-name {
   color: var(--text-primary);
