@@ -3,8 +3,8 @@
         <v-card-title>
             {{name}}
         </v-card-title>
-        <v-card-subtitle>
-            {{artist}}
+        <v-card-subtitle v-if="artist">
+            <a class="artist-link" @click="$emit('artist', artist)">{{artist}}</a>
         </v-card-subtitle>
         <v-card-text>
             Total Plays: {{count}}
@@ -30,4 +30,11 @@ export default {
         }
     }
 }
-</script>   
+</script>
+<style scoped>
+.artist-link {
+    color: inherit;
+    text-decoration: underline;
+    text-underline-offset: 2px;
+}
+</style>   
