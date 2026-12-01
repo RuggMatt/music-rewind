@@ -85,6 +85,7 @@ export default {
   --text-muted: #8a8a8a;
   --tip-bg: #191919;
   --tip-text: #ffffff;
+  --row-hover: rgba(0, 0, 0, 0.04);
   --seq-1: #519ced;
   --seq-2: #2370cd;
   --seq-3: #1757ac;
@@ -98,6 +99,7 @@ export default {
   --text-muted: #7a7a7a;
   --tip-bg: #efefef;
   --tip-text: #191919;
+  --row-hover: rgba(255, 255, 255, 0.06);
   --seq-1: #0f4a96;
   --seq-2: #1757ac;
   --seq-3: #2370cd;

@@ -119,7 +119,13 @@
           <v-chip close color="primary" @click:close="artist = null">{{ artist }}</v-chip>
         </div>
         <insights :plays="filteredPlays" :year="currentYear" :artist="artist" @artist="selectArtist" />
-        <songs :songs="currentYearSongs" @artist="selectArtist"/>
+        <song-totals :songs="currentYearSongs"/>
+        <v-tabs v-model="tab" class="mb-4" background-color="transparent">
+          <v-tab>Songs</v-tab>
+          <v-tab :disabled="!!artist">Artists</v-tab>
+        </v-tabs>
+        <songs v-if="tab === 0 || artist" :songs="currentYearSongs" @artist="selectArtist"/>
+        <artists v-else :songs="currentYearSongs" @artist="selectArtist"/>
       </v-col>
     </v-row>
   </v-container>
@@ -129,12 +135,16 @@
 import _ from 'lodash';
 import Songs from './Songs';
 import Insights from './Insights';
+import Artists from './Artists';
+import SongTotals from './SongTotals';
 import { artistOf } from '../utils/artist';
   export default {
     name: 'HelloWorld',
     components: {
         Songs,
-        Insights
+        Insights,
+        Artists,
+        SongTotals
     }, 
     data: () => ({
         songs: [], 
@@ -142,6 +152,7 @@ import { artistOf } from '../utils/artist';
         error: null, 
         currentYear: null, 
         artist: null, 
+        tab: 0, 
         years: []
     }),
     computed: {
@@ -174,6 +185,7 @@ import { artistOf } from '../utils/artist';
     methods: {
         selectArtist(name) {
             this.artist = name;
+            this.tab = 0;
             window.scrollTo({ top: 0, behavior: 'smooth' });
         },
         parseFile(e) {
